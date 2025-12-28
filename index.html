@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hackathon Todo List</title>
+<style>
+  /* Reset & body */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background-color: #1F2937; color: #F9FAFB; padding: 2rem; }
+
+  /* Container */
+  .container { max-width: 800px; margin: 0 auto; }
+
+  /* Header */
+  h1 { text-align: center; margin-bottom: 2rem; color: #3B82F6; }
+
+  /* Top bar */
+  .top-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .top-bar input {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 1rem;
+  }
+  .top-bar button {
+    padding: 0.5rem 1rem;
+    background-color: #3B82F6;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .top-bar button:hover { background-color: #2563EB; }
+
+  /* Todo list */
+  .todo-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .todo-item {
+    background-color: #374151;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    word-wrap: break-word;
+  }
+
+  .todo-item.completed { text-decoration: line-through; opacity: 0.6; }
+
+  .todo-item button {
+    background-color: #EF4444;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+  .todo-item button:hover { background-color: #B91C1C; }
+
+  /* Filters */
+  .filters {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    flex: 1;
+    padding: 0.5rem 0;
+    background-color: #10B981;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: white;
+  }
+  .filters button:hover { background-color: #059669; }
+
+  /* Responsive tweaks */
+  @media(max-width: 500px){
+    .top-bar { flex-direction: column; }
+    .filters { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Hackathon Todo List</h1>
+
+  <div class="top-bar">
+    <input type="text" id="task-input" placeholder="Add a new task">
+    <button onclick="addTask()">Add Todo</button>
+  </div>
+
+  <ul class="todo-list" id="todo-list">
+    <!-- Tasks will appear here -->
+  </ul>
+
+  <div class="filters">
+    <button onclick="filterTasks('all')">All</button>
+    <button onclick="filterTasks('completed')">Completed</button>
+    <button onclick="filterTasks('pending')">Pending</button>
+  </div>
+</div>
+
+<script>
+  let tasks = [];
+
+  // Load tasks from localStorage
+  if(localStorage.getItem('tasks')){
+    tasks = JSON.parse(localStorage.getItem('tasks'));
+  }
+
+  function saveTasks(){ localStorage.setItem('tasks', JSON.stringify(tasks)); }
+
+  function addTask(){
+    const input = document.getElementById('task-input');
+    const task = input.value.trim();
+    if(task){
+      tasks.push({ task, completed: false });
+      input.value = '';
+      saveTasks();
+      renderTasks();
+    }
+  }
+
+  function toggleComplete(index){
+    tasks[index].completed = !tasks[index].completed;
+    saveTasks();
+    renderTasks();
+  }
+
+  function deleteTask(index){
+    tasks.splice(index, 1);
+    saveTasks();
+    renderTasks();
+  }
+
+  function filterTasks(filter){
+    renderTasks(filter);
+  }
+
+  function renderTasks(filter='all'){
+    const list = document.getElementById('todo-list');
+    list.innerHTML = '';
+    tasks.forEach((t, i) => {
+      if(filter === 'completed' && !t.completed) return;
+      if(filter === 'pending' && t.completed) return;
+      const li = document.createElement('li');
+      li.className = 'todo-item' + (t.completed ? ' completed' : '');
+      li.innerHTML = `
+        <span onclick="toggleComplete(${i})" style="flex:1; cursor:pointer;">${t.task}</span>
+        <button onclick="deleteTask(${i})">Delete</button>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  renderTasks();
+</script>
+</body>
+</html>
+
