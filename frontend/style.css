@@ -1,0 +1,117 @@
+/* ===== Body & General Styles ===== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #1F2937;
+  color: #F9FAFB;
+  margin: 0;
+  padding: 2rem;
+}
+
+/* ===== Todo Container ===== */
+#todo-container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ===== Instruction Text ===== */
+#todo-instruction {
+  color: #F9FAFB;
+  font-size: 16px;
+  margin-bottom: 10px;
+  white-space: normal;
+}
+
+/* ===== Input Field ===== */
+#todo-input {
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background-color: #111827;
+  color: #F9FAFB;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+#todo-input::placeholder {
+  white-space: normal;
+  color: #9CA3AF;
+}
+
+/* ===== Todo List ===== */
+#todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+#todo-list li {
+  background: #111827;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #374151;
+}
+
+/* ===== Buttons ===== */
+button {
+  background-color: #3B82F6;
+  color: #F9FAFB;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #2563EB;
+}
+
+/* ===== Completed Todo ===== */
+.completed {
+  text-decoration: line-through;
+  color: #9CA3AF;
+}
+
+/* ===== Delete Button ===== */
+.delete-btn {
+  background-color: #EF4444;
+  padding: 6px 10px;
+}
+
+.delete-btn:hover {
+  background-color: #DC2626;
+}
+
+/* ===== Filters ===== */
+#filters {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  background-color: #10B981;
+  padding: 6px 10px;
+}
+
+.filter-btn:hover {
+  background-color: #059669;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  #todo-container {
+    padding: 1rem;
+  }
+
+  button, .filter-btn, .delete-btn {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+

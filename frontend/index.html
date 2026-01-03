@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="todo-container">
+    <h1>My Todo List</h1>
+    
+    <!-- Clean Instruction Text -->
+    <p id="todo-instruction">Press Enter to add a todo</p>
+    
+    <!-- Input Field -->
+    <input type="text" id="todo-input" placeholder="Type your todo here and press Enter">
+    
+    <!-- Add Button -->
+    <button id="add-btn">Add Todo</button>
+    
+    <!-- Todo List -->
+    <ul id="todo-list"></ul>
+    
+    <!-- Filters -->
+    <div id="filters">
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
